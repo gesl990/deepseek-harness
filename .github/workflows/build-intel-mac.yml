@@ -28,4 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dsh-mac-intel-dmg
-          path: '**/*.dmg'
+          path: |
+            **/*.dmg
+            !**/node_modules/**
+
