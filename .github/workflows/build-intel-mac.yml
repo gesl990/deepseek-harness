@@ -1,0 +1,31 @@
+name: Build Mac Intel DMG
+on:
+  workflow_dispatch:
+
+jobs:
+  build-mac-intel:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Mac x64 Unsigned DMG
+        run: pnpm run package:desktop:mac:x64:unsigned
+
+      - name: Upload DMG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-mac-intel-dmg
+          path: '**/*.dmg'
